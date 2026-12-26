@@ -112,7 +112,9 @@
       </label>
       <button type="submit" class="btn btn-primary auth-submit-btn" id="authSubmitBtn">Log In</button>
     </form>
-
+    <button type="button" id="forgotPasswordBtn">
+    Forgot Password?
+</button>
     <p class="auth-mode-toggle" id="authModeToggle"></p>
     </div><!-- /.auth-form-side -->
   </div><!-- /.auth-card -->
@@ -318,6 +320,77 @@
           <h3>Coding Tip</h3>
           <p id="codingTipText">Loading tip...</p>
         </div>
+      </div>
+
+      <!-- Personalized Recommendations -->
+      <div class="card glass" id="recommendationsCard" style="margin-top:1.5rem;display:none;">
+        <div class="card-icon-badge" style="background:#8b5cf6;">🧭</div>
+        <h3 style="margin:0 0 1rem;">What to Focus On Next</h3>
+        <ul id="recommendationsList" style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.6rem;"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DSA ROADMAP GENERATOR ============ -->
+  <section class="section" id="dsaRoadmapGenerator">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2>Personalized DSA Roadmap</h2>
+        <p>Generate a personalized DSA study plan based on your schedule and current level.</p>
+      </div>
+
+      <div class="card glass roadmap-generator">
+        <div class="form-row">
+          <label>Academic Year
+            <select id="dsaAcademicYear">
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </label>
+
+          <label>Branch
+            <input type="text" id="dsaBranch" placeholder="e.g. Information Technology">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Current DSA Level
+            <select id="dsaLevel">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </label>
+
+          <label>Target Duration
+            <select id="dsaDuration">
+              <option value="4">4 Weeks</option>
+              <option value="8">8 Weeks</option>
+              <option value="12">12 Weeks</option>
+              <option value="16">16 Weeks</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Weekday Hours / Day
+            <input type="number" id="dsaWeekdayHours" min="0.5" max="12" step="0.5" value="2">
+          </label>
+
+          <label>Weekend Hours / Day
+            <input type="number" id="dsaWeekendHours" min="0.5" max="16" step="0.5" value="4">
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="generateDsaRoadmapBtn">
+            Generate DSA Roadmap
+          </button>
+        </div>
+
+        <div id="dsaRoadmapPreview" class="roadmap-preview"></div>
       </div>
     </div>
   </section>
@@ -531,6 +604,21 @@
             <button class="btn btn-primary" id="changeStartDateBtn">Update Start Date</button>
           </div>
         </div>
+        <!-- Study Availability Card -->
+        <div class="card glass" id="studyAvailabilityCard">
+          <h3>Study Availability</h3>
+          <p class="muted">Set how many hours you can study each day on this device.</p>
+          <form id="studyAvailabilityForm" style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1rem;">
+            <label style="font-size:0.9rem;font-weight:600;">Weekday Hours (Mon–Fri)
+              <input required type="number" id="weekdayHours" class="select-input" placeholder="e.g. 2" min="0.5" max="12" step="0.5" style="margin-top:4px;" />
+            </label>
+            <label style="font-size:0.9rem;font-weight:600;">Weekend Hours (Sat–Sun)
+              <input required type="number" id="weekendHours" class="select-input" placeholder="e.g. 4" min="0.5" max="16" step="0.5" style="margin-top:4px;" />
+            </label>
+            <button type="submit" class="btn btn-primary" id="saveStudyAvailabilityBtn" style="margin-top:4px;">Save Availability</button>
+            <p id="availabilityStatus" role="status" class="muted" style="font-size:0.85rem;"></p>
+          </form>
+        </div>
         <div class="card glass">
           <h3>Keyboard Shortcuts</h3>          <ul class="shortcut-list">
             <li><kbd>Ctrl</kbd> + <kbd>K</kbd> Command palette</li>
@@ -538,21 +626,6 @@
             <li><kbd>1-5</kbd> Jump to section</li>
             <li><kbd>Esc</kbd> Close dialogs</li>
           </ul>
-        </div>
-        <!-- Study Availability Card -->
-        <div class="card glass" id="studyAvailabilityCard">
-          <h3>Study Availability</h3>
-          <p class="muted">Help the planner know how many hours you can study each day.</p>
-          <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1rem;">
-            <label style="font-size:0.9rem;font-weight:600;">Weekday Hours (Mon–Fri)
-              <input type="number" id="weekdayHours" class="select-input" placeholder="e.g. 2" min="0" max="16" step="0.5" style="margin-top:4px;" />
-            </label>
-            <label style="font-size:0.9rem;font-weight:600;">Weekend Hours (Sat–Sun)
-              <input type="number" id="weekendHours" class="select-input" placeholder="e.g. 4" min="0" max="16" step="0.5" style="margin-top:4px;" />
-            </label>
-            <button class="btn btn-primary" id="saveStudyAvailabilityBtn" style="margin-top:4px;">Save Availability</button>
-            <p id="availabilityStatus" style="font-size:0.85rem;color:#2ecc71;display:none;">✅ Availability saved!</p>
-          </div>
         </div>
       </div>
     </div>
